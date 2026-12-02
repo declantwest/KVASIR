@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "KVASIR TimeTree Reader",
+  "version": "0.1.0",
+  "description": "Read TimeTree calendar events for on-demand reports in your local KVASIR app.",
+  "minimum_chrome_version": "120",
+  "permissions": [
+    "storage",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://timetreeapp.com/*",
+    "http://127.0.0.1/*"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://timetreeapp.com/calendars/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "world": "ISOLATED"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "KVASIR TimeTree bridge"
+  }
+}
