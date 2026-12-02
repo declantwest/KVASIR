@@ -44,8 +44,8 @@ class RecoveryBundleTests(unittest.TestCase):
         self.assertTrue((destination / 'implementation/ai_data_memory/database.py').exists())
         self.assertEqual((destination / 'implementation/run_explorer.py').read_bytes(),
                          (ROOT / 'run_explorer.py').read_bytes())
-        self.assertEqual((destination / 'implementation/explorer/index.html').read_bytes(),
-                         (ROOT / 'explorer/index.html').read_bytes())
+        self.assertEqual((destination / 'implementation/explorer/review.html').read_bytes(),
+                         (ROOT / 'explorer/review.html').read_bytes())
         self.assertEqual((destination / 'implementation/run_review.py').read_bytes(),
                          (ROOT / 'run_review.py').read_bytes())
         with self.assertRaises(FileExistsError):

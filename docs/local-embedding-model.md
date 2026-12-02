@@ -39,15 +39,5 @@ use hidden windows, local logs/caches, and no shell. Inference replaces Python
 socket creation, DNS resolution and connection APIs with functions that fail,
 before importing dependencies. ONNX CPU inference reads only local files.
 
-`evaluations/local_model_benchmark.py` passed actual generation under that network
-denial. Its checked output is `evaluations/local-model-benchmark.json`: six
-documents, five representative development questions; 3/5 first-place and 5/5
-top-three matches. This small smoke benchmark supports functionality, not a
-claim that vectors outperform keyword retrieval. Held-out pipeline evaluation
-must determine the enabled retrieval mode independently.
-
-One measured run: 1.72s cold load plus document encoding, 24ms for five warm
-questions, 166MB worker working set and 206MB peak, 90.9MB model files and
-224.7MB dependency environment (decimal units). Exact timings vary with other
-activity. A missing environment, manifest, failed dependency import or integrity
+A missing environment, manifest, failed dependency import or integrity
 failure raises `EmbeddingUnavailable`; retrieval can retain keyword fallback.

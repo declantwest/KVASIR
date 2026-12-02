@@ -1,6 +1,6 @@
 # All-chat sync
 
-Implemented November 6, 2026. The sole store is C:/Users/Example/Desktop/AI_Data_Memory/data/memory.sqlite.
+Chat sync imports supported conversation snapshots into the local data/memory.sqlite database.
 User scope: all accessible Codex and regular ChatGPT chats. ChatGPT updates run only when the user asks; no schedule or global Codex configuration is installed.
 
 ## Repeatable on-demand workflow

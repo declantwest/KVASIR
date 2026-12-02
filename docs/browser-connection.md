@@ -1,19 +1,13 @@
 # KVASIR general Chrome browser connection
 
-Implemented December 1, 2026. Pairing repair: app 1.2.1 / extension 0.2.0 / protocol 2. General connector: browser-extension/kvasir.
-This extension is independent of the earlier TimeTree reader. It has no calendar requirement.
+The Chrome connector reads the active tab when you choose a capture action. Install the general connector from browser-extension/kvasir.
 
 ## Install and pair
 
-1. Restart KVASIR to load the updated Browser panel and routing.
-2. In Chrome, manually open Extensions > Manage Extensions. If permitted, enable Developer mode, choose Load unpacked and select:
-   C:\Users\Example\Desktop\AI_Data_Memory\browser-extension\kvasir
-3. In KVASIR Conversation > Browser choose Generate pairing code.
-4. Open KVASIR Browser Connector in Chrome, paste the code, and pair.
-5. Reload the general extension after updating its files and verify version 0.2.0. Use Reconnect to reuse saved pairing; the popup now lists five separate connection stages.
-6. Use Test connection. Its extension challenge may take up to 35 seconds. Last successful capture and fresh extension contact are separate indicators.
-
-Automation of chrome://extensions was rejected by browser security policy. Do not use another surface to bypass this restriction. Normal manual setup is required.
+1. Open KVASIR and select **Conversation → Browser**.
+2. In Chrome, open **Extensions → Manage Extensions**. Enable **Developer mode**, select **Load unpacked**, then choose the checkout’s browser-extension/kvasir folder.
+3. In KVASIR, select **Generate pairing code**. Paste the code into **KVASIR Browser Connector** in Chrome and pair.
+4. Select **Test connection** in KVASIR. Fresh contact confirms the connector replied. **Last capture** updates after you save page text.
 
 ## Deliberate actions
 
@@ -73,4 +67,3 @@ https://developer.chrome.com/docs/extensions/develop/concepts/activeTab
 https://developer.chrome.com/docs/extensions/reference/api/scripting
 https://developer.chrome.com/docs/extensions/develop/concepts/messaging
 
-See docs/browser-pairing-repair.md for staged diagnostics, compatibility, stable codes, Reconnect, Reset and the required live acceptance matrix.

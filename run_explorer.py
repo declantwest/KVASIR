@@ -1,5 +1,4 @@
-"""Read-only, loopback-only memory explorer. No third-party dependencies."""
-import argparse
+"""Read-only graph and record queries shared by the desktop explorer."""
 import hashlib
 import json
 import math
@@ -7,9 +6,8 @@ import re
 import sqlite3
 from collections import Counter
 from contextlib import contextmanager
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import urlparse, parse_qs, unquote
+from urllib.parse import unquote, urlparse
 
 ROOT = Path(__file__).resolve().parent
 STOP = set('the and for that this with from have has was were are you your our can will not into when then they their its all but just about memory memories saved information project using'.split())
@@ -147,40 +145,3 @@ def detail(db, identity):
             JOIN source_heads h ON h.source_version_id=p.source_version_id JOIN sources s ON s.id=h.source_id
             WHERE s.chat_id=? ORDER BY p.ordinal''',(key,))]
     return result
-
-class Handler(BaseHTTPRequestHandler):
-    def do_GET(self):
-        if self.headers.get('Host') not in {f'127.0.0.1:{self.server.server_port}',f'localhost:{self.server.server_port}'}:
-            self.send_error(403); return
-        url = urlparse(self.path)
-        try:
-            if url.path == '/':
-                body = (ROOT/'explorer'/'index.html').read_bytes(); mime='text/html; charset=utf-8'
-            elif url.path in ('/api/graph','/api/detail'):
-                with connect(self.server.database) as db:
-                    data = graph(db) if url.path == '/api/graph' else detail(db,parse_qs(url.query).get('id',[''])[0])
-                if data is None: self.send_error(404); return
-                body=json.dumps(data).encode(); mime='application/json'
-            else: self.send_error(404); return
-            self.send_response(200)
-            self.send_header('Content-Type',mime)
-            self.send_header('Cache-Control','no-store')
-            self.send_header('X-Content-Type-Options','nosniff')
-            self.send_header('Content-Security-Policy',"default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; object-src 'none'; frame-ancestors 'none'")
-            self.end_headers(); self.wfile.write(body)
-        except (ValueError,KeyError): self.send_error(400)
-        except sqlite3.Error: self.send_error(503,'Memory database temporarily unavailable')
-    def log_message(self,*args): pass
-
-def main():
-    parser=argparse.ArgumentParser()
-    parser.add_argument('--port',type=int,default=8776)
-    args=parser.parse_args()
-    database=ROOT/'data'/'memory.sqlite'
-    if not database.exists(): parser.error('Existing memory database not found')
-    server=ThreadingHTTPServer(('127.0.0.1',args.port),Handler)
-    server.database=database
-    print(f'K.V.A.S.I.R: http://127.0.0.1:{args.port}',flush=True)
-    server.serve_forever()
-
-if __name__ == '__main__': main()

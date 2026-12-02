@@ -1,7 +1,5 @@
 # Internet fallback for KVASIR
 
-Implemented and checked November 9, 2026 in the existing Desktop installation.
-
 In Conversation, **Look online when local information is incomplete** is enabled by default. Uncheck it for local-only answering. This checkbox applies to subsequent questions in the current app session; it is not a global Codex setting. The environment variable `KVASIR_WEB_FALLBACK=0` also starts the app/engine in local-only mode.
 
 ## Answer flow
@@ -25,22 +23,3 @@ If online search fails or no pages can be read, the answer explicitly reports fa
 
 The model is instructed to acknowledge gaps and cite claims. Citation validation detects missing/unknown labels, not semantic correctness of every claim. A retrieved page can still be irrelevant, outdated or wrong.
 
-## Files and verification
-
-- `ai_data_memory/web_lookup.py`: public-question gate, local sufficiency check, Yahoo HTML adapter, bounded HTTPS reader and page extraction.
-- `ai_data_memory/answering.py`: orchestration, disclosures, mixed evidence and citations.
-- `desktop_ask.py`, `desktop_sources.py`, `desktop_reader.py`: optional lookup control, status, external source metadata and original links.
-- `tests/test_web_fallback.py`: focused routing, failure, cancellation, public-address, extraction, reader and archive checks.
-- `evaluations/verify_web_fallback.py`: real no-local-evidence network/model acceptance.
-- `data/web-fallback-acceptance/`: dated live results and regression report. Synthetic assessment inputs are test fixtures only and are not inserted in the database.
-
-Pre-change backup: `backups/web-fallback-20261109T154120Z/application.zip`. This contains the four changed existing modules. For application rollback, close KVASIR, preserve the current versions, restore those original modules from the archive, and leave the new inert lookup/test files or remove them deliberately. Do not roll back the memory database to remove this feature.
-
-## Final acceptance
-
-The final affected suite passed 195 checks with zero failures, errors or skips, including 29 focused fallback checks. Repeated short-lived Tk unit windows emitted ThemeChanged teardown warnings; the test results passed. The real local model routed an incomplete-evidence fixture online and kept a sufficient fixture local. A real no-local-evidence question completed public search, page reading and local synthesis. In the actual default-scope app, a Webb cooling question triggered lookup and cited two NASA pages. Source-card reading, original NASA URL opening in Chrome, app restart, Resume last and restored inline web citation navigation were observed. The updated app is left open on the resumed answer and NASA excerpt.
-
-These are functional checks, not a general factual-accuracy certification. An earlier local-only urllib answer omitted citations and the existing UI flagged it; that reply is not counted as verified answer correctness.
-
-
-November 9 routing repair: public yes/no and who/when/where-is questions use the general route. Explicit "look on the internet" resolves a same-scope prior public user question, with clarification for private or missing topics. Search retries once on a transient failure within the existing deadline. Regression suite: 74 passed; real original-question network/model check in data/internet-routing-repair-20261109.json.
